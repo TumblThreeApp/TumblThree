@@ -33,12 +33,17 @@ namespace TumblThree.Applications.Crawler
 
         public async Task<bool> IsHiddenTumblrBlogAsync(string url)
         {
+            bool was403 = false;
             try
             {
                 url = url + "api/read/json?num=1";
                 string location = await GetUrlRedirection(url, false);
                 return location.Contains("login_required") || location.Contains("login_register_required") || location.Contains("dashboard/blog/") ||
                     location.Contains("/blog/view/") || location.Contains("/safe-mode?url");
+            }
+            catch (WebException ex) when ((ex.Response as HttpWebResponse)?.StatusCode == HttpStatusCode.Forbidden)
+            {
+                was403 = true;
             }
             catch (WebException webException)
             {
@@ -52,8 +57,24 @@ namespace TumblThree.Applications.Crawler
             }
             catch (Exception)
             {
-                return false;
             }
+
+            try
+            {
+                var blogName = url.Replace("https://", "").Split('.')[0];
+                url = $"https://api.tumblr.com/v2/blog/{blogName}/avatar";
+                string location = await GetUrlRedirection(url, false);
+                return was403;
+            }
+            catch (WebException ex) when ((ex.Response as HttpWebResponse)?.StatusCode == HttpStatusCode.NotFound)
+            {
+            }
+            catch (WebException ex) when ((ex.Response as HttpWebResponse)?.StatusCode == HttpStatusCode.Forbidden)
+            {
+                return true;
+            }
+
+            return false;
         }
 
         public async Task<bool> IsPasswordProtectedTumblrBlogAsync(string url)

@@ -22,6 +22,7 @@ using TumblThree.Domain;
 using TumblThree.Domain.Models.Blogs;
 using Newtonsoft.Json;
 using System.Dynamic;
+using BlogClass = TumblThree.Domain.Models.Blogs.Blog;
 
 namespace TumblThree.Applications.Crawler
 {
@@ -65,7 +66,8 @@ namespace TumblThree.Applications.Crawler
         {
             try
             {
-                await GetApiPageWithRetryAsync(0);
+                var url = $"https://api.tumblr.com/v2/blog/{BlogClass.ExtractName(Blog.Url)}/avatar";
+                var s = await GetRequestAsync(url);
                 Blog.Online = true;
             }
             catch (WebException webException)
