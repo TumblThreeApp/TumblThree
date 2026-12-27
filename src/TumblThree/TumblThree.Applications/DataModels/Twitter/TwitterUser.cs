@@ -1,5 +1,5 @@
-﻿using Newtonsoft.Json;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
+using Newtonsoft.Json;
 
 namespace TumblThree.Applications.DataModels.Twitter.TwitterUser
 {
@@ -23,7 +23,7 @@ namespace TumblThree.Applications.DataModels.Twitter.TwitterUser
         }
     }
 
-    public class Location
+    public class ErrorLocation
     {
         [JsonProperty("line")]
         public int Line { get; set; }
@@ -65,7 +65,7 @@ namespace TumblThree.Applications.DataModels.Twitter.TwitterUser
         public List<string> Path { get; }
 
         [JsonProperty("locations")]
-        public List<Location> Locations { get; }
+        public List<ErrorLocation> Locations { get; }
 
         [JsonProperty("name")]
         public string Name { get; set; }
@@ -189,6 +189,12 @@ namespace TumblThree.Applications.DataModels.Twitter.TwitterUser
         public R R { get; set; }
     }
 
+    public class ProfileBannerExtensions
+    {
+        [JsonProperty("mediaColor")]
+        public MediaColor MediaColor { get; set; }
+    }
+
     public class ProfileImageExtensions
     {
         [JsonProperty("mediaColor")]
@@ -197,19 +203,19 @@ namespace TumblThree.Applications.DataModels.Twitter.TwitterUser
 
     public class Legacy
     {
-        [JsonProperty("blocked_by")]
+        [JsonProperty("blocked_by", NullValueHandling = NullValueHandling.Ignore)]
         public bool BlockedBy { get; set; }
 
-        [JsonProperty("blocking")]
+        [JsonProperty("blocking", NullValueHandling = NullValueHandling.Ignore)]
         public bool Blocking { get; set; }
 
-        [JsonProperty("can_dm")]
+        [JsonProperty("can_dm", NullValueHandling = NullValueHandling.Ignore)]
         public bool CanDm { get; set; }
 
-        [JsonProperty("can_media_tag")]
+        [JsonProperty("can_media_tag", NullValueHandling = NullValueHandling.Ignore)]
         public bool CanMediaTag { get; set; }
 
-        [JsonProperty("created_at")]
+        [JsonProperty("created_at", NullValueHandling = NullValueHandling.Ignore)]
         public string CreatedAt { get; set; }
 
         [JsonProperty("default_profile")]
@@ -233,13 +239,13 @@ namespace TumblThree.Applications.DataModels.Twitter.TwitterUser
         [JsonProperty("follow_request_sent")]
         public bool FollowRequestSent { get; set; }
 
-        [JsonProperty("followed_by")]
+        [JsonProperty("followed_by", NullValueHandling = NullValueHandling.Ignore)]
         public bool FollowedBy { get; set; }
 
         [JsonProperty("followers_count")]
         public int FollowersCount { get; set; }
 
-        [JsonProperty("following")]
+        [JsonProperty("following", NullValueHandling = NullValueHandling.Ignore)]
         public bool Following { get; set; }
 
         [JsonProperty("friends_count")]
@@ -254,17 +260,20 @@ namespace TumblThree.Applications.DataModels.Twitter.TwitterUser
         [JsonProperty("listed_count")]
         public int ListedCount { get; set; }
 
-        [JsonProperty("location")]
+        [JsonProperty("location", NullValueHandling = NullValueHandling.Ignore)]
         public string Location { get; set; }
 
         [JsonProperty("media_count")]
         public int MediaCount { get; set; }
 
-        [JsonProperty("muting")]
+        [JsonProperty("muting", NullValueHandling = NullValueHandling.Ignore)]
         public bool Muting { get; set; }
 
-        [JsonProperty("name")]
+        [JsonProperty("name", NullValueHandling = NullValueHandling.Ignore)]
         public string Name { get; set; }
+
+        [JsonProperty("needs_phone_verification", NullValueHandling = NullValueHandling.Ignore)]
+        public bool NeedsPhoneVerification { get; set; }
 
         [JsonProperty("normal_followers_count")]
         public int NormalFollowersCount { get; set; }
@@ -278,35 +287,56 @@ namespace TumblThree.Applications.DataModels.Twitter.TwitterUser
         [JsonProperty("possibly_sensitive")]
         public bool PossiblySensitive { get; set; }
 
-        [JsonProperty("profile_image_extensions")]
+        [JsonProperty("profile_banner_extensions", NullValueHandling = NullValueHandling.Ignore)]
+        public ProfileBannerExtensions ProfileBannerExtensions { get; set; }
+
+        [JsonProperty("profile_banner_url")]
+        public string ProfileBannerUrl { get; set; }
+
+        [JsonProperty("profile_image_extensions", NullValueHandling = NullValueHandling.Ignore)]
         public ProfileImageExtensions ProfileImageExtensions { get; set; }
 
-        [JsonProperty("profile_image_url_https")]
+        [JsonProperty("profile_image_url_https", NullValueHandling = NullValueHandling.Ignore)]
         public string ProfileImageUrlHttps { get; set; }
 
         [JsonProperty("profile_interstitial_type")]
         public string ProfileInterstitialType { get; set; }
 
-        [JsonProperty("protected")]
+        [JsonProperty("protected", NullValueHandling = NullValueHandling.Ignore)]
         public bool Protected { get; set; }
 
-        [JsonProperty("screen_name")]
+        [JsonProperty("screen_name", NullValueHandling = NullValueHandling.Ignore)]
         public string ScreenName { get; set; }
 
         [JsonProperty("statuses_count")]
         public int StatusesCount { get; set; }
 
+        [JsonProperty("time_zone", NullValueHandling = NullValueHandling.Ignore)]
+        public string TimeZone { get; set; }
+
         [JsonProperty("translator_type")]
         public string TranslatorType { get; set; }
 
-        [JsonProperty("verified")]
+        [JsonProperty("url", NullValueHandling = NullValueHandling.Ignore)]
+        public string Url { get; set; }
+
+        [JsonProperty("utc_offset")]
+        public int UtcOffset { get; set; }
+
+        [JsonProperty("verified", NullValueHandling = NullValueHandling.Ignore)]
         public bool Verified { get; set; }
 
         [JsonProperty("want_retweets")]
         public bool WantRetweets { get; set; }
 
-        [JsonProperty("withheld_in_countries")]
+        [JsonProperty("withheld_description", NullValueHandling = NullValueHandling.Ignore)]
+        public string WithheldDescription { get; set; }
+
+        [JsonProperty("withheld_in_countries", NullValueHandling = NullValueHandling.Ignore)]
         public List<string> WithheldInCountries { get; }
+
+        [JsonProperty("withheld_scope", NullValueHandling = NullValueHandling.Ignore)]
+        public string WithheldScope { get; set; }
     }
 
     public class LegacyExtendedProfile
@@ -315,6 +345,8 @@ namespace TumblThree.Applications.DataModels.Twitter.TwitterUser
 
     public class VerificationInfo
     {
+        [JsonProperty("is_identity_verified")]
+        public bool IsIdentityVerified { get; set; }
     }
 
     public class BusinessAccount
@@ -328,6 +360,87 @@ namespace TumblThree.Applications.DataModels.Twitter.TwitterUser
 
         [JsonProperty("highlighted_tweets")]
         public string HighlightedTweets { get; set; }
+    }
+
+    public class Avatar
+    {
+        [JsonProperty("image_url")]
+        public string ImageUrl { get; set; }
+    }
+
+    public class Core
+    {
+        [JsonProperty("created_at")]
+        public string CreatedAt { get; set; }
+
+        [JsonProperty("name")]
+        public string Name { get; set; }
+
+        [JsonProperty("screen_name")]
+        public string ScreenName { get; set; }
+    }
+
+    public class DmPermissions
+    {
+        [JsonProperty("can_dm")]
+        public bool CanDm { get; set; }
+    }
+
+    public class GrokTranslatedBioWithAvailability
+    {
+        [JsonProperty("is_available")]
+        public bool IsAvailable { get; set; }
+    }
+
+    public class UserLocation
+    {
+        [JsonProperty("location")]
+        public string Location { get; set; }
+    }
+
+    public class MediaPermissions
+    {
+        [JsonProperty("can_media_tag")]
+        public bool CanMediaTag { get; set; }
+    }
+
+    public class Privacy
+    {
+        [JsonProperty("protected")]
+        public bool Protected { get; set; }
+    }
+
+    public class ProfileBio
+    {
+        [JsonProperty("description")]
+        public string Description { get; set; }
+    }
+
+    public class RelationshipPerspectives
+    {
+        [JsonProperty("blocked_by")]
+        public bool BlockedBy { get; set; }
+
+        [JsonProperty("blocking")]
+        public bool Blocking { get; set; }
+
+        [JsonProperty("followed_by")]
+        public bool FollowedBy { get; set; }
+
+        [JsonProperty("following")]
+        public bool Following { get; set; }
+
+        [JsonProperty("live_following")]
+        public bool LiveFollowing { get; set; }
+
+        [JsonProperty("muting")]
+        public bool Muting { get; set; }
+    }
+
+    public class Verification
+    {
+        [JsonProperty("verified")]
+        public bool Verified { get; set; }
     }
 
     public class Result
@@ -344,41 +457,103 @@ namespace TumblThree.Applications.DataModels.Twitter.TwitterUser
         [JsonProperty("affiliates_highlighted_label")]
         public AffiliatesHighlightedLabel AffiliatesHighlightedLabel { get; set; }
 
-        [JsonProperty("has_graduated_access")]
-        public bool HasGraduatedAccess { get; set; }
-
-        [JsonProperty("is_blue_verified")]
-        public bool IsBlueVerified { get; set; }
-
-        [JsonProperty("profile_image_shape")]
-        public string ProfileImageShape { get; set; }
-
-        [JsonProperty("legacy")]
-        public Legacy Legacy { get; set; }
-
-        [JsonProperty("smart_blocked_by")]
-        public bool SmartBlockedBy { get; set; }
-
-        [JsonProperty("smart_blocking")]
-        public bool SmartBlocking { get; set; }
-
-        [JsonProperty("legacy_extended_profile")]
-        public LegacyExtendedProfile LegacyExtendedProfile { get; set; }
-
-        [JsonProperty("is_profile_translatable")]
-        public bool IsProfileTranslatable { get; set; }
-
-        [JsonProperty("verification_info")]
-        public VerificationInfo VerificationInfo { get; set; }
-
-        [JsonProperty("highlights_info")]
-        public HighlightsInfo HighlightsInfo { get; set; }
+        [JsonProperty("avatar", NullValueHandling = NullValueHandling.Ignore)]
+        public Avatar Avatar { get; set; }
 
         [JsonProperty("business_account")]
         public BusinessAccount BusinessAccount { get; set; }
 
+        [JsonProperty("core", NullValueHandling = NullValueHandling.Ignore)]
+        public Core Core { get; set; }
+
         [JsonProperty("creator_subscriptions_count")]
         public int CreatorSubscriptionsCount { get; set; }
+
+        [JsonProperty("dm_permissions", NullValueHandling = NullValueHandling.Ignore)]
+        public DmPermissions DmPermissions { get; set; }
+
+        [JsonProperty("follow_request_sent", NullValueHandling = NullValueHandling.Ignore)]
+        public bool FollowRequestSent { get; set; }
+
+        [JsonProperty("grok_translated_bio_with_availability", NullValueHandling = NullValueHandling.Ignore)]
+        public GrokTranslatedBioWithAvailability GrokTranslatedBioWithAvailability { get; set; }
+
+        [JsonProperty("has_graduated_access")]
+        public bool HasGraduatedAccess { get; set; }
+
+        [JsonProperty("has_hidden_subscriptions_on_profile", NullValueHandling = NullValueHandling.Ignore)]
+        public bool HasHiddenSubscriptionsOnProfile { get; set; }
+
+        [JsonProperty("highlights_info")]
+        public HighlightsInfo HighlightsInfo { get; set; }
+
+        [JsonProperty("is_blue_verified")]
+        public bool IsBlueVerified { get; set; }
+
+        [JsonProperty("is_profile_translatable")]
+        public bool IsProfileTranslatable { get; set; }
+
+        [JsonProperty("legacy")]
+        public Legacy Legacy { get; set; }
+
+        [JsonProperty("legacy_extended_profile")]
+        public LegacyExtendedProfile LegacyExtendedProfile { get; set; }
+
+        [JsonProperty("location", NullValueHandling = NullValueHandling.Ignore)]
+        public UserLocation Location { get; set; }
+
+        [JsonProperty("media_permissions", NullValueHandling = NullValueHandling.Ignore)]
+        public MediaPermissions MediaPermissions { get; set; }
+
+        [JsonProperty("parody_commentary_fan_label", NullValueHandling = NullValueHandling.Ignore)]
+        public string ParodyCommentaryFanLabel { get; set; }
+
+        [JsonProperty("premium_gifting_eligible", NullValueHandling = NullValueHandling.Ignore)]
+        public bool PremiumGiftingEligible { get; set; }
+
+        [JsonProperty("privacy", NullValueHandling = NullValueHandling.Ignore)]
+        public Privacy privacy { get; set; }
+
+        [JsonProperty("profile_bio", NullValueHandling = NullValueHandling.Ignore)]
+        public ProfileBio ProfileBio { get; set; }
+
+        [JsonProperty("profile_description_language")]
+        public string ProfileDescriptionLanguage { get; set; }
+
+        [JsonProperty("profile_image_shape")]
+        public string ProfileImageShape { get; set; }
+
+        [JsonProperty("profile_sort_enabled", NullValueHandling = NullValueHandling.Ignore)]
+        public bool ProfileSortEnabled { get; set; }
+
+        [JsonProperty("relationship_perspectives", NullValueHandling = NullValueHandling.Ignore)]
+        public RelationshipPerspectives RelationshipPerspectives { get; set; }
+
+        [JsonProperty("super_follow_eligible", NullValueHandling = NullValueHandling.Ignore)]
+        public bool SuperFollowEligible { get; set; }
+
+        [JsonProperty("super_followed_by", NullValueHandling = NullValueHandling.Ignore)]
+        public bool SuperFollowedBy { get; set; }
+
+        [JsonProperty("super_following", NullValueHandling = NullValueHandling.Ignore)]
+        public bool SuperFollowing { get; set; }
+
+        [JsonProperty("user_seed_tweet_count", NullValueHandling = NullValueHandling.Ignore)]
+        public int UserSeedTweetCount { get; set; }
+
+        [JsonProperty("verification", NullValueHandling = NullValueHandling.Ignore)]
+        public Verification Verification { get; set; }
+
+        [JsonProperty("verification_info")]
+        public VerificationInfo VerificationInfo { get; set; }
+
+        // obsolete
+
+        [JsonProperty("smart_blocked_by", NullValueHandling = NullValueHandling.Ignore)]
+        public bool SmartBlockedBy { get; set; }
+
+        [JsonProperty("smart_blocking", NullValueHandling = NullValueHandling.Ignore)]
+        public bool SmartBlocking { get; set; }
 
         // UnavailableMessage
 

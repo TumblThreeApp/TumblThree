@@ -30,7 +30,7 @@ namespace TumblThree.Applications.Crawler
     public class TwitterCrawler : AbstractCrawler, ICrawler, IDisposable
     {
         private const string twitterDateTemplate = "ddd MMM dd HH:mm:ss +ffff yyyy";
-        private const string graphQlTokenUserByScreenName = "xc8f1g7BYqr6VTzTbvNlGw";
+        private const string graphQlTokenUserByScreenName = "2qvSHpkWTMS9i0zJAwDNiA";
         private const string graphQlTokenUserTweets = "2GIWTr7XwadIixZDtyXd4A";
         private const string graphQlTokenSearchTimeline = "NA567V_8AFwu0cZEkAAKcw";
         private const string graphQlTokenTweetDetail = "nK2WM0mHJKd2-jb6qhmfWA";
@@ -227,7 +227,7 @@ namespace TumblThree.Applications.Crawler
                 //    break;
                 case 1:
                     url = string.Format("https://x.com/i/api/graphql/{0}/UserByScreenName" +
-                         "?variables=%7B%22screen_name%22%3A%22{1}%22%2C%22withSafetyModeUserFields%22%3Atrue%7D&features=%7B%22hidden_profile_likes_enabled%22%3Afalse%2C%22hidden_profile_subscriptions_enabled%22%3Afalse%2C%22responsive_web_graphql_exclude_directive_enabled%22%3Atrue%2C%22verified_phone_label_enabled%22%3Afalse%2C%22subscriptions_verification_info_verified_since_enabled%22%3Atrue%2C%22highlights_tweets_tab_ui_enabled%22%3Atrue%2C%22creator_subscriptions_tweet_preview_api_enabled%22%3Atrue%2C%22responsive_web_graphql_skip_user_profile_image_extensions_enabled%22%3Afalse%2C%22responsive_web_graphql_timeline_navigation_enabled%22%3Atrue%7D&fieldToggles=%7B%22withAuxiliaryUserLabels%22%3Afalse%7D",
+                         "?variables=%7B%22screen_name%22%3A%22{1}%22,%22withGrokTranslatedBio%22%3Atrue%7D&features=%7B%22hidden_profile_subscriptions_enabled%22%3Atrue,%22profile_label_improvements_pcf_label_in_post_enabled%22%3Atrue,%22responsive_web_profile_redirect_enabled%22%3Afalse,%22rweb_tipjar_consumption_enabled%22%3Afalse,%22verified_phone_label_enabled%22%3Afalse,%22subscriptions_verification_info_is_identity_verified_enabled%22%3Atrue,%22subscriptions_verification_info_verified_since_enabled%22%3Atrue,%22highlights_tweets_tab_ui_enabled%22%3Atrue,%22responsive_web_twitter_article_notes_tab_enabled%22%3Atrue,%22subscriptions_feature_can_gift_premium%22%3Atrue,%22creator_subscriptions_tweet_preview_api_enabled%22%3Atrue,%22responsive_web_graphql_timeline_navigation_enabled%22%3Atrue%7D&fieldToggles=%7B%22withPayments%22%3Afalse,%22withAuxiliaryUserLabels%22%3Afalse%7D",
                          graphQlTokenUserByScreenName, url.Split('/').Last());
                     break;
                 case 2:

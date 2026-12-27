@@ -1085,23 +1085,38 @@ namespace TumblThree.Applications.DataModels.Twitter.TimelineTweets
         [JsonProperty("has_graduated_access")]
         public bool HasGraduatedAccess { get; set; }
 
+        [JsonProperty("has_nft_avatar")]
+        public bool HasNftAvatar { get; set; }
+
         [JsonProperty("is_blue_verified")]
         public bool IsBlueVerified { get; set; }
-
-        [JsonProperty("profile_image_shape")]
-        public string ProfileImageShape { get; set; }
 
         [JsonProperty("legacy")]
         public UserLegacy Legacy { get; set; }
 
+        [JsonProperty("profile_image_shape")]
+        public string ProfileImageShape { get; set; }
+
         [JsonProperty("professional", NullValueHandling = NullValueHandling.Ignore)]
         public Professional Professional { get; set; }
+
+        [JsonProperty("super_follow_eligible", NullValueHandling = NullValueHandling.Ignore)]
+        public bool SuperFollowEligible { get; set; }
+
+        [JsonProperty("super_followed_by", NullValueHandling = NullValueHandling.Ignore)]
+        public bool SuperFollowedBy { get; set; }
+
+        [JsonProperty("super_following", NullValueHandling = NullValueHandling.Ignore)]
+        public bool SuperFollowing { get; set; }
     }
 
     public class UserLegacy
     {
-        [JsonProperty("following")]
-        public bool Following { get; set; }
+        [JsonProperty("blocked_by", NullValueHandling = NullValueHandling.Ignore)]
+        public bool BlockedBy { get; set; }
+
+        [JsonProperty("blocking", NullValueHandling = NullValueHandling.Ignore)]
+        public bool Blocking { get; set; }
 
         [JsonProperty("can_dm")]
         public bool CanDm { get; set; }
@@ -1130,8 +1145,17 @@ namespace TumblThree.Applications.DataModels.Twitter.TimelineTweets
         [JsonProperty("favourites_count")]
         public int FavouritesCount { get; set; }
 
+        [JsonProperty("follow_request_sent", NullValueHandling = NullValueHandling.Ignore)]
+        public bool FollowRequestSent { get; set; }
+
+        [JsonProperty("followed_by", NullValueHandling = NullValueHandling.Ignore)]
+        public bool FollowedBy { get; set; }
+
         [JsonProperty("followers_count")]
         public int FollowersCount { get; set; }
+
+        [JsonProperty("following")]
+        public bool Following { get; set; }
 
         [JsonProperty("friends_count")]
         public int FriendsCount { get; set; }
@@ -1151,11 +1175,20 @@ namespace TumblThree.Applications.DataModels.Twitter.TimelineTweets
         [JsonProperty("media_count")]
         public int MediaCount { get; set; }
 
+        [JsonProperty("muting", NullValueHandling = NullValueHandling.Ignore)]
+        public bool Muting { get; set; }
+
         [JsonProperty("name")]
         public string Name { get; set; }
 
+        [JsonProperty("needs_phone_verification", NullValueHandling = NullValueHandling.Ignore)]
+        public bool NeedsPhoneVerification { get; set; }
+
         [JsonProperty("normal_followers_count")]
         public int NormalFollowersCount { get; set; }
+
+        [JsonProperty("notifications", NullValueHandling = NullValueHandling.Ignore)]
+        public bool Notifications { get; set; }
 
         [JsonProperty("pinned_tweet_ids_str")]
         public List<object> PinnedTweetIdsStr { get; } = new List<object>();
@@ -1172,14 +1205,26 @@ namespace TumblThree.Applications.DataModels.Twitter.TimelineTweets
         [JsonProperty("profile_interstitial_type")]
         public string ProfileInterstitialType { get; set; }
 
+        [JsonProperty("protected", NullValueHandling = NullValueHandling.Ignore)]
+        public bool Protected { get; set; }
+
         [JsonProperty("screen_name")]
         public string ScreenName { get; set; }
 
         [JsonProperty("statuses_count")]
         public int StatusesCount { get; set; }
 
+        [JsonProperty("time_zone", NullValueHandling = NullValueHandling.Ignore)]
+        public string TimeZone { get; set; }
+
         [JsonProperty("translator_type")]
         public string TranslatorType { get; set; }
+
+        [JsonProperty("url", NullValueHandling = NullValueHandling.Ignore)]
+        public string Url { get; set; }
+
+        [JsonProperty("utc_offset", NullValueHandling = NullValueHandling.Ignore)]
+        public int UtcOffset { get; set; }
 
         [JsonProperty("verified")]
         public bool Verified { get; set; }
@@ -1187,8 +1232,14 @@ namespace TumblThree.Applications.DataModels.Twitter.TimelineTweets
         [JsonProperty("want_retweets")]
         public bool WantRetweets { get; set; }
 
-        [JsonProperty("withheld_in_countries")]
+        [JsonProperty("withheld_description", NullValueHandling = NullValueHandling.Ignore)]
+        public string WithheldDescription { get; set; }
+
+        [JsonProperty("withheld_in_countries", NullValueHandling = NullValueHandling.Ignore)]
         public List<object> WithheldInCountries { get; } = new List<object>();
+
+        [JsonProperty("withheld_scope", NullValueHandling = NullValueHandling.Ignore)]
+        public string WithheldScope { get; set; }
     }
 
     public class UserMention
