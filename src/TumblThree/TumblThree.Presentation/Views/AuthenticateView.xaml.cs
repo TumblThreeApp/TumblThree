@@ -137,9 +137,7 @@ namespace TumblThree.Presentation.Views
             webview.NavigationCompleted += CoreWebView2_NavigationCompleted;
             webview.Navigate("https://x.com/settings");
             await Task.Run(() => { WaitForPageLoad(); });
-            string document = await webview.ExecuteScriptAsync("document.documentElement.outerHTML");
-            document = System.Text.RegularExpressions.Regex.Unescape(document.Substring(1, document.Length - 2));
-            return document;
+            return await webview.ExecuteScriptAsync("JSON.stringify(window.__INITIAL_DATA__)");
         }
 
         public async Task<CookieCollection> GetCookies(string url)

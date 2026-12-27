@@ -1,11 +1,12 @@
-﻿using Newtonsoft.Json.Linq;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel.Composition;
 using System.IO;
 using System.Net;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using TumblThree.Applications.Extensions;
 using TumblThree.Applications.ViewModels;
 using TumblThree.Domain;
@@ -316,11 +317,8 @@ namespace TumblThree.Applications.Services
                         if (value == null) value = obj["Settings"]["settings"]["email"];
                         return value.ToString();
                     case Provider.Twitter:
-                        var regex2 = new Regex("window\\.__INITIAL_STATE__=({.*});window\\.__META_DATA__");
-                        var json2 = regex2.Match(document ?? "").Groups[1].Value;
-                        if (string.IsNullOrEmpty(json2)) return null;
-                        var obj2 = JObject.Parse(json2.Replace(":undefined", ":null"));
-                        var value2 = obj2["settings"]?["remote"]?["settings"]?["screen_name"];
+                        var obj2 = JObject.Parse(JsonConvert.DeserializeObject<string>(document));
+                        var value2 = obj2["viewerScreenName"];
                         if (value2 == null) return null;
                         return value2.ToString();
                 }
